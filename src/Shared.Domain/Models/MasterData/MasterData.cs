@@ -1,0 +1,22 @@
+﻿using Shared.Domain.Attributes;
+using System.Text.Json.Serialization;
+
+namespace Shared.Domain.Models.MasterData;
+
+[DatabaseName("verification")]
+[ContainerName("master-data")]
+public class MasterData : IBaseModel
+{
+    public string Id { get; set; }
+    [PartitionKey]
+    [JsonConverter(typeof(JsonStringEnumConverter))]
+    [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+    public MasterDataType Type { get; set; }
+    public string English { get; set; }
+    public string Thai { get; set; }
+    public string Code { get; set; }
+    public List<string> ParentIds { get; set; }
+    public bool IsDeleted { get; set; }
+    public DateTime CreatedDateTime { get; set; }
+    public DateTime? ModifiedDateTime { get; set; }
+}
